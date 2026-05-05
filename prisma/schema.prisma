@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Itineraire {
+  id          String   @id @default(uuid())
+  titre       String
+  client      String
+  dateDepart  DateTime
+  dateRetour  DateTime
+  etapes      Etape[]
+  createdAt   DateTime @default(now())
+}
+
+model Etape {
+  id           String   @id @default(uuid())
+  ville        String
+  pays         String
+  dateArrivee  DateTime
+  dateDepart   DateTime
+  hebergement  String?
+  activites    String?
+  itineraireId String
+  itineraire   Itineraire @relation(fields: [itineraireId], references: [id])
+}
