@@ -33,7 +33,7 @@ interface ItineraryStepProps {
 
 ## Maquette visuelle
 
-Voir `memory/spec/domain/uc1-display-step.png` (à générer via IA).
+Voir `memory/spec/domain/uc1-display-step.png`.
 
 ## Critères TDD
 
