@@ -8,6 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-terracotta: #c4543d;
+  --color-terracotta-light: #fbe9e3;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

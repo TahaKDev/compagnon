@@ -44,9 +44,25 @@ describe("ItineraryStep", () => {
     expect(screen.getByText("1 nuit")).toBeInTheDocument();
   });
 
-  it("formate les dates au format français court avec une flèche", () => {
-    render(<ItineraryStep {...baseProps} />);
-    expect(screen.getByText(/12\s+mai.*→.*15\s+mai/)).toBeInTheDocument();
+  it("affiche « 0 nuit » au singulier quand les deux dates sont identiques", () => {
+    render(
+      <ItineraryStep
+        {...baseProps}
+        dateArrivee={new Date(2025, 4, 12)}
+        dateDepart={new Date(2025, 4, 12)}
+      />,
+    );
+    expect(screen.getByText("0 nuit")).toBeInTheDocument();
+  });
+
+  it("formate les dates au format français court dans des éléments <time>", () => {
+    const { container } = render(<ItineraryStep {...baseProps} />);
+    const times = container.querySelectorAll("time");
+    expect(times).toHaveLength(2);
+    expect(times[0]).toHaveAttribute("datetime", "2025-05-12");
+    expect(times[0]).toHaveTextContent(/12\s+mai/);
+    expect(times[1]).toHaveAttribute("datetime", "2025-05-15");
+    expect(times[1]).toHaveTextContent(/15\s+mai/);
   });
 
   it("affiche l'hébergement quand il est fourni", () => {
@@ -72,6 +88,17 @@ describe("ItineraryStep", () => {
     expect(items).toHaveLength(2);
     expect(screen.getByText("Visite du musée")).toBeInTheDocument();
     expect(screen.getByText("Dîner croisière")).toBeInTheDocument();
+  });
+
+  it("ignore les lignes vides ou blanches dans les activités", () => {
+    render(
+      <ItineraryStep
+        {...baseProps}
+        activites={"Visite du musée\n\n   \nDîner croisière"}
+      />,
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(2);
   });
 
   it("ne rend pas de liste quand les activités sont absentes", () => {

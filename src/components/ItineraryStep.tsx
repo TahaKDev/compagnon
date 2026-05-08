@@ -25,6 +25,13 @@ function nightsBetween(start: Date, end: Date) {
   );
 }
 
+function toIsoDate(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function PinIcon() {
   return (
     <svg
@@ -80,22 +87,28 @@ export function ItineraryStep({
     .map((ligne) => ligne.trim())
     .filter(Boolean);
 
-  const nuits = nightsBetween(dateArrivee, dateDepart);
-  const numeroLabel = `Étape${String(numero).padStart(2, "0")}`;
+  const [debut, fin] =
+    dateArrivee <= dateDepart
+      ? [dateArrivee, dateDepart]
+      : [dateDepart, dateArrivee];
+
+  const nuits = nightsBetween(debut, fin);
+  const numeroFormate = String(numero).padStart(2, "0");
+  const badgeLabel = `Étape${numeroFormate}`;
 
   return (
     <article
       className={cn(
         "relative overflow-hidden rounded-2xl bg-white p-5 sm:p-6",
         "shadow-sm ring-1 ring-stone-200/70",
-        "border-l-4 border-l-[#c4543d]",
+        "border-l-4 border-l-terracotta",
         className,
       )}
     >
       <header className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-md bg-[#fbe9e3] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[#c4543d]">
-            {numeroLabel}
+          <span className="rounded-md bg-terracotta-light px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-terracotta">
+            {badgeLabel}
           </span>
           <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-stone-500">
             <PinIcon />
@@ -115,8 +128,9 @@ export function ItineraryStep({
       <p className="mt-2 flex items-center gap-1.5 text-sm text-stone-500">
         <CalendarIcon />
         <span>
-          {dateFormatter.format(dateArrivee)} →{" "}
-          {dateFormatter.format(dateDepart)}
+          <time dateTime={toIsoDate(debut)}>{dateFormatter.format(debut)}</time>
+          {" → "}
+          <time dateTime={toIsoDate(fin)}>{dateFormatter.format(fin)}</time>
         </span>
       </p>
 
@@ -141,7 +155,7 @@ export function ItineraryStep({
               <li key={i} className="flex items-start gap-2">
                 <span
                   aria-hidden="true"
-                  className="mt-2 block size-1 shrink-0 rounded-full bg-[#c4543d]"
+                  className="mt-2 block size-1 shrink-0 rounded-full bg-terracotta"
                 />
                 <span>{item}</span>
               </li>
