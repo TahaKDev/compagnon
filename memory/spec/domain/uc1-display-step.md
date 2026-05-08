@@ -8,6 +8,7 @@ Le composant `ItineraryStep` affiche une étape unique d'un voyage. Composant d'
 
 ```ts
 interface ItineraryStepProps {
+  numero: number;
   ville: string;
   pays: string;
   dateArrivee: Date;
@@ -20,21 +21,26 @@ interface ItineraryStepProps {
 
 ### Comportement
 
-- Carte avec bordure et padding
-- Ville et pays en en-tête (h3)
-- Dates affichées en formaté français court ("12 mai → 15 mai")
-- Hébergement si présent, en muted
-- Activités si présentes, en liste à puces
+- Carte arrondie sur fond blanc, ombre légère, bordure gauche accentuée terracotta
+- En-tête : badge `Étape0X` (numéro padé sur 2 chiffres) + label « Ville » en small caps, et compteur « X nuits » à droite
+- Singulier/pluriel respecté pour le compteur (`1 nuit`, `3 nuits`)
+- Titre h3 en serif : ville en gras, suivie de `, Pays` en regular
+- Dates en français court avec flèche (`12 mai → 15 mai`), précédées d'une icône calendrier
+- Section « Hébergement » si présente : libellé small caps + texte serif italique muted
+- Section « Activités » si présentes : libellé small caps + liste à puces colorées (split par retour ligne)
+- Sections séparées par un fin trait horizontal
 - Composant responsive (mobile + desktop)
 
 ## Maquette visuelle
 
-Voir `memory/spec/uc1-display-step.png` (à générer via IA).
+Voir `memory/spec/domain/uc1-display-step.png` (à générer via IA).
 
 ## Critères TDD
 
-- Le composant rend sans erreur avec props minimales (ville, pays, dates)
+- Le composant rend sans erreur avec props minimales (numero, ville, pays, dates)
 - Le titre affiche bien "Ville, Pays"
+- Le badge affiche `Étape0X` avec le numéro padé sur 2 chiffres
+- Le compteur de nuits affiche le bon nombre, avec accord singulier/pluriel
 - Les dates sont formatées au format français court
 - Si `hebergement` est fourni, il est affiché
 - Si `activites` est fournie, elle est rendue (test sur la présence du texte)

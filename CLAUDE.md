@@ -42,7 +42,7 @@ prisma/                     # Schéma DB
 
 ### À la demande (chargée explicitement quand pertinent)
 
-- `memory/spec/uc1-display-step.md` — affichage d'une étape d'itinéraire (V1)
+- `memory/spec/domain/uc1-display-step.md` — affichage d'une étape d'itinéraire (V1)
 
 ## Règles non négociables
 
